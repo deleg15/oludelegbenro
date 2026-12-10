@@ -264,7 +264,7 @@ def nav_html(current: str) -> str:
         <li><a href="/gallery.html"{gal_cur}>Gallery</a></li>
       </ul>
     </li>
-{item("/#ai-films", "AI Films", "films")}
+{item("/ai-films/", "AI Films", "films")}
 {item("/blog/", "Blog", "blog")}
 {item("/#testimonials", "Testimonials", "testimonials")}
 {item("/#contact", "Contact", "contact")}
@@ -284,7 +284,7 @@ def footer_html() -> str:
     <a href="/#lead">What I lead</a>
     <a href="/#portfolio">Portfolio</a>
     <a href="/gallery.html">Gallery</a>
-    <a href="/#ai-films">AI Films</a>
+    <a href="/ai-films/">AI Films</a>
     <a href="/blog/">Blog</a>
     <a href="/#testimonials">Testimonials</a>
     <a href="/#contact">Contact</a>
@@ -543,6 +543,7 @@ def write_sitemap(posts: list[dict]) -> None:
     urls = [
         (f"{SITE}/", None, "weekly", "1.0"),
         (f"{SITE}/gallery.html", None, "monthly", "0.7"),
+        (f"{SITE}/ai-films/", None, "monthly", "0.7"),
         (f"{SITE}/blog/", latest, "daily", "0.8"),
     ]
     for p in posts:

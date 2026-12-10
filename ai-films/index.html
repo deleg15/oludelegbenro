@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Films | Oludele Gbenro</title>
+<meta name="description" content="AI Films by Oludele Gbenro: Beyond The Shore, a Ginspirations TV AI-animated series on TikTok following Abebi, Zara, Kofi Mensah and Tunde in the town of Ekoro.">
+<link rel="icon" href="/assets/img/favicon-osg.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" href="/assets/img/favicon-osg-32.png?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon-osg.png?v=2">
+<link rel="icon" type="image/png" href="/assets/img/icon-osg-512.png?v=2" sizes="512x512">
+<link rel="canonical" href="https://oludelegbenro.com/ai-films/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oludele Gbenro">
+<meta property="og:title" content="AI Films | Oludele Gbenro">
+<meta property="og:description" content="AI Films by Oludele Gbenro: Beyond The Shore, a Ginspirations TV AI-animated series on TikTok following Abebi, Zara, Kofi Mensah and Tunde in the town of Ekoro.">
+<meta property="og:url" content="https://oludelegbenro.com/ai-films/">
+<meta property="og:image" content="https://oludelegbenro.com/assets/img/og-image.jpg">
+<meta property="og:image:secure_url" content="https://oludelegbenro.com/assets/img/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Oludele Gbenro, Head of Product Management &amp; Brand Communication">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Films | Oludele Gbenro">
+<meta name="twitter:description" content="AI Films by Oludele Gbenro: Beyond The Shore, a Ginspirations TV AI-animated series on TikTok following Abebi, Zara, Kofi Mensah and Tunde in the town of Ekoro.">
+<meta name="twitter:image" content="https://oludelegbenro.com/assets/img/og-image.jpg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0D1B3E;--gold:#C9A84C;--gold-on-light:#866A27;--cream:#FAFAF7;
+  --slate:#4A5568;--light:#F4F4F8;--border:#E2E8F0;
+  --text:#1A1F36;--muted:#6B7280;
+}
+#about,#skills,#services,#lead,#portfolio,#testimonials,#contact,#gallery{scroll-margin-top:5.5rem}
+.nav-toggle{display:none;width:44px;height:44px;background:transparent;border:1.5px solid var(--gold);cursor:pointer;padding:0;align-items:center;justify-content:center}
+.nav-toggle-bars,.nav-toggle-bars::before,.nav-toggle-bars::after{display:block;width:18px;height:2px;background:var(--gold);position:relative}
+.nav-toggle-bars::before,.nav-toggle-bars::after{content:"";position:absolute;left:0}
+.nav-toggle-bars::before{top:-6px}
+.nav-toggle-bars::after{top:6px}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars{background:transparent}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::before{top:0;transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::after{top:0;transform:rotate(-45deg)}
+.hero-also{color:rgba(255,255,255,0.82);font-size:0.92rem;margin:-0.15rem 0 0.85rem;font-weight:600}
+.hero-also a{color:var(--gold);border-bottom:1px solid rgba(201,168,76,0.55)}
+.hero-also a:hover{border-bottom-color:var(--gold)}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--cream);line-height:1.6}
+a{text-decoration:none}
+nav{background:var(--navy);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;flex-shrink:0;line-height:0}.logo picture{display:block;line-height:0}.logo img{height:40px;width:auto;display:block}a.logo{text-decoration:none}a.logo:focus,a.logo:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.nav-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap}
+.nav-links a{color:rgba(255,255,255,0.8);font-size:0.85rem;letter-spacing:0.04em}
+.nav-links a:hover{color:var(--gold)}
+
+.hero-wrap{background:var(--navy);padding:0}
+.hero-banner{width:100%;height:auto;display:block;max-height:320px;object-fit:cover;object-position:right center}
+.hero-content{padding:3rem 2rem;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:3rem;align-items:center}
+.hero-photo{width:220px;height:265px;object-fit:cover;object-position:top;border:3px solid var(--gold)}
+.hero-eyebrow{color:var(--gold);font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;margin-bottom:0.7rem}
+.hero h1{color:#fff;font-size:2.3rem;font-weight:700;line-height:1.2;margin-bottom:0.7rem}
+.hero h1 span{color:var(--gold)}
+.hero-value{color:rgba(255,255,255,0.72);font-size:0.98rem;line-height:1.75;margin-bottom:1.6rem}
+.hero-cta{display:flex;gap:0.85rem;flex-wrap:wrap;align-items:center}
+.btn-primary{background:var(--gold);color:var(--navy);padding:0.68rem 1.5rem;font-weight:700;font-size:0.86rem;letter-spacing:0.05em;display:inline-block}
+.btn-outline{border:1.5px solid var(--gold);color:var(--gold);padding:0.68rem 1.5rem;font-weight:600;font-size:0.86rem;display:inline-block;background:transparent}
+.btn-behance{background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.3);color:#fff;padding:0.68rem 1.5rem;font-weight:600;font-size:0.86rem;display:inline-flex;align-items:center;gap:0.5rem}
+.btn-behance:hover{background:rgba(255,255,255,0.18)}
+.behance-icon{width:18px;height:18px;fill:#fff}
+
+section{padding:4rem 2rem;max-width:1100px;margin:0 auto}
+.bg-light{background:var(--light);padding:4rem 2rem}
+.bg-navy{background:var(--navy);padding:4rem 2rem}
+.inner{max-width:1100px;margin:0 auto}
+.eyebrow{color:var(--gold-on-light);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;margin-bottom:0.4rem}
+.eyebrow-w{color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;margin-bottom:0.4rem}
+.section-title{font-size:1.85rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;line-height:1.2}
+.section-title-w{font-size:1.85rem;font-weight:700;color:#fff;margin-bottom:0.4rem;line-height:1.2}
+.divider{width:44px;height:3px;background:var(--gold);margin:0.6rem 0 2rem}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.about-card{background:#fff;border:0.5px solid var(--border);padding:1.6rem;margin-bottom:1rem}
+.about-label{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-on-light);font-weight:700;margin-bottom:0.45rem}
+.about-text{color:var(--slate);font-size:0.92rem;line-height:1.75}
+.about-text a{color:var(--gold-on-light);border-bottom:1px solid rgba(134,106,39,0.45)}
+.about-text a:hover{border-bottom-color:var(--gold-on-light)}
+.unique-list{list-style:none;margin-top:0.7rem}
+.unique-list li{padding:0.32rem 0;color:var(--slate);font-size:0.91rem;display:flex;align-items:flex-start;gap:0.45rem}
+.unique-list li::before{content:"▸";color:var(--gold-on-light);font-size:0.85rem;margin-top:0.15rem;flex-shrink:0}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1rem}
+.skill-card{background:#fff;border:0.5px solid var(--border);padding:1.35rem;position:relative;overflow:hidden}
+.skill-card::after{content:'';position:absolute;bottom:0;left:0;height:3px;background:var(--gold);width:100%}
+.skill-icon{font-size:1.35rem;margin-bottom:0.55rem}
+.skill-name{font-weight:700;font-size:0.91rem;color:var(--navy);margin-bottom:0.32rem}
+.skill-desc{font-size:0.79rem;color:var(--muted);line-height:1.6}
+.skill-level{display:flex;gap:3px;margin-top:0.6rem}
+.skill-dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.skill-dot.e{background:var(--border)}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:1.15rem}
+.service-card{background:#fff;border:0.5px solid var(--border);padding:1.7rem}
+.service-num{font-size:1.8rem;font-weight:800;color:var(--border);margin-bottom:0.85rem;line-height:1}
+.service-title{font-weight:700;font-size:0.96rem;color:var(--navy);margin-bottom:0.38rem}
+.service-desc{font-size:0.83rem;color:var(--muted);line-height:1.65}
+.tags{display:flex;flex-wrap:wrap;gap:0.32rem;margin-top:0.85rem}
+.tag{font-size:0.68rem;background:var(--light);color:var(--navy);padding:0.18rem 0.52rem;font-weight:600}
+
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem}
+.port-card{background:#fff;border:0.5px solid var(--border);overflow:hidden}
+.port-img{width:100%;height:195px;object-fit:cover;display:block;transition:transform 0.3s}
+.port-card:hover .port-img{transform:scale(1.03)}
+.port-body{padding:1.2rem}
+.port-type{font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-on-light);font-weight:700;margin-bottom:0.38rem}
+.port-title{font-size:0.98rem;font-weight:700;color:var(--navy);margin-bottom:0.38rem}
+.port-desc{font-size:0.81rem;color:var(--muted);line-height:1.65}
+.cs-row{display:grid;grid-template-columns:repeat(2,1fr);gap:0.55rem;margin-top:0.9rem}
+.cs-box{border:0.5px solid var(--border);padding:0.6rem;background:var(--light)}
+.cs-label{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-on-light);font-weight:700;margin-bottom:0.22rem}
+.cs-value{font-size:0.78rem;color:var(--slate);line-height:1.5}
+
+/* BEHANCE BANNER */
+.behance-banner{background:linear-gradient(135deg,#0D1B3E,#1a3060);border:1px solid rgba(201,168,76,0.4);padding:2rem;text-align:center;margin-bottom:2rem;display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap}
+.behance-banner-text h3{color:#fff;font-size:1.15rem;font-weight:700;margin-bottom:0.25rem}
+.behance-banner-text p{color:rgba(255,255,255,0.6);font-size:0.85rem}
+.btn-behance-lg{background:var(--gold);color:var(--navy);padding:0.7rem 1.75rem;font-weight:700;font-size:0.88rem;letter-spacing:0.05em;display:inline-flex;align-items:center;gap:0.55rem}
+
+/* TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.3rem}
+.t-card{background:#fff;border:0.5px solid var(--border);padding:1.75rem;position:relative;display:flex;flex-direction:column}
+.t-quote{font-size:3rem;color:var(--gold);line-height:0.5;display:block;margin-bottom:0.85rem;font-family:Georgia,serif;opacity:0.5;flex-shrink:0}
+.t-text{font-size:0.88rem;color:var(--slate);line-height:1.78;font-style:italic;margin-bottom:1.1rem;flex:1}
+.t-text.long{font-size:0.83rem;line-height:1.75}
+.t-divider{width:32px;height:2px;background:var(--gold);margin-bottom:1rem}
+.t-author{display:flex;align-items:center;gap:0.7rem;margin-top:auto}
+.t-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#2d5a9e);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;color:var(--gold);flex-shrink:0}
+.t-name{font-weight:700;font-size:0.88rem;color:var(--navy)}
+.t-role{font-size:0.76rem;color:var(--muted);line-height:1.4}
+.t-share{background:#fff;border:0.5px solid var(--border);padding:1.75rem;grid-column:1/-1}
+.t-share h3{font-size:1.08rem;color:var(--navy);margin:0 0 0.35rem;font-weight:700}
+.t-share-lead{font-size:0.84rem;color:var(--slate);line-height:1.65;margin-bottom:1.05rem}
+.t-form{display:grid;gap:0.8rem}
+@media(min-width:700px){.t-form{grid-template-columns:1fr 1fr;gap:0.85rem 1rem}.t-form .full{grid-column:1/-1}}
+.t-form label{display:flex;flex-direction:column;gap:0.28rem;font-size:0.78rem;font-weight:700;color:var(--navy)}
+.t-form .hint{font-weight:500;color:var(--muted);font-size:0.72rem}
+.t-form input[type=text],.t-form input[type=email],.t-form textarea{font:inherit;font-weight:400;font-size:0.88rem;color:var(--text);border:1px solid var(--border);background:var(--cream);padding:0.6rem 0.7rem;width:100%;border-radius:0}
+.t-form textarea{min-height:8rem;resize:vertical}
+.t-form input:focus,.t-form textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.t-consent{flex-direction:row;align-items:flex-start;gap:0.55rem;font-weight:500;font-size:0.84rem;color:var(--slate)}
+.t-consent input{margin-top:0.2rem;width:1.15rem;height:1.15rem;flex-shrink:0;accent-color:var(--navy)}
+.t-form button.btn-primary{border:0;cursor:pointer;justify-self:start;font-family:inherit}
+.t-honey{position:absolute;left:-9999px;height:1px;width:1px;overflow:hidden}
+
+
+.section-lead{color:var(--slate);font-size:0.98rem;line-height:1.7;margin:0 0 1.6rem;max-width:42rem}
+.lead-note{margin-top:1.6rem;font-size:0.88rem;color:var(--slate)}
+.lead-note a{color:var(--navy);font-weight:700;border-bottom:1px solid var(--gold)}
+.section-lead-w{color:rgba(255,255,255,0.72);font-size:0.98rem;line-height:1.7;margin:0 0 1.6rem;max-width:42rem}
+.impact-note{margin:0 0 1.75rem;font-size:0.9rem;color:rgba(255,255,255,0.7);line-height:1.7}
+.impact-note a{color:var(--gold);border-bottom:1px solid rgba(201,168,76,0.55)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-bottom:1.75rem}
+.why-card{padding:1.35rem;border:0.5px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);text-align:center}
+.why-icon{font-size:1.6rem;margin-bottom:0.55rem}
+.why-label{font-weight:700;font-size:0.86rem;color:#fff;margin-bottom:0.32rem}
+.why-desc{font-size:0.77rem;color:rgba(255,255,255,0.55);line-height:1.6}
+
+.cta-banner{background:rgba(0,0,0,0.2);padding:2.5rem 2rem;text-align:center;margin-top:1.75rem;border:0.5px solid rgba(201,168,76,0.3)}
+.cta-banner h3{color:#fff;font-size:1.35rem;margin-bottom:0.4rem}
+.cta-banner p{color:rgba(255,255,255,0.6);margin-bottom:1.35rem;font-size:0.92rem}
+.cta-actions{display:flex;gap:0.9rem;justify-content:center;flex-wrap:wrap}
+
+#ai-films .films-intro{font-size:0.92rem;color:var(--slate);max-width:40rem;margin:0 0 1.75rem;line-height:1.7}#ai-films .films-intro a{color:var(--navy);font-weight:700;border-bottom:1px solid var(--gold)}
+.films-grid{display:grid;grid-template-columns:1fr;gap:1.4rem}
+@media(min-width:760px){.films-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.film-card{background:#fff;border:0.5px solid var(--border);padding:1.1rem 1.1rem 1.2rem;min-width:0;overflow:hidden}
+.film-label{font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-on-light);font-weight:700;margin-bottom:0.4rem}
+.film-title{font-size:0.98rem;font-weight:700;color:var(--navy);margin:0 0 0.85rem;line-height:1.4}
+.film-title a{color:var(--navy)}
+.film-title a:hover{color:var(--gold-on-light)}
+#ai-films .tiktok-embed{margin:0 auto !important;max-width:100% !important;min-width:0 !important;width:100%;min-height:520px}#ai-films .tiktok-embed section{padding:0;max-width:none;margin:0;width:auto}
+.film-fallback{font-size:0.84rem;color:var(--slate);margin:0.2rem 0 0;line-height:1.5}
+.film-fallback a{color:var(--navy);font-weight:700;border-bottom:1px solid var(--gold)}
+.films-actions{margin-top:1.85rem}
+#ai-films .btn-primary{color:var(--navy)}
+.logo-band{background:#FAF3EB;display:flex;justify-content:center;max-width:none;width:100%;padding:0;margin:0}
+.logo-band picture,.logo-band img{width:100%;max-width:1200px;height:auto;display:block;margin:0 auto}
+
+footer{background:#07101f;padding:2rem;text-align:center}
+.footer-name{color:var(--gold);font-weight:700;font-size:1rem;margin-bottom:0.35rem}
+.footer-links{display:flex;gap:1.4rem;justify-content:center;margin-bottom:0.85rem;flex-wrap:wrap}
+.footer-links a{color:rgba(255,255,255,0.45);font-size:0.79rem}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{color:rgba(255,255,255,0.55);font-size:0.75rem}
+#portfolio .btn-outline{color:var(--gold-on-light);border-color:var(--gold-on-light)}
+
+@media(max-width:700px){
+  .hero-content{grid-template-columns:1fr;text-align:center}
+  .hero-photo{width:160px;height:190px;margin:0 auto}
+  .about-grid{grid-template-columns:1fr}
+  .portfolio-grid{grid-template-columns:1fr}
+  .behance-banner{flex-direction:column;gap:1rem}
+}
+@media(max-width:880px){
+  .logo img{height:34px}
+  nav{flex-wrap:wrap;gap:0;align-items:center}
+  .nav-toggle{display:inline-flex}
+  .nav-links{display:none;flex-direction:column;gap:0;flex-basis:100%;width:100%;padding:0.35rem 0 0.5rem}
+  .nav-links.is-open{display:flex}
+  .nav-links>li{width:100%}
+  .nav-links a{display:block;padding:0.7rem 0}
+}
+
+/* NAV DROPDOWN */
+.nav-links .has-sub{position:relative}
+.nav-links .sub{list-style:none;position:absolute;top:100%;left:-0.9rem;min-width:170px;background:var(--navy);border:1px solid rgba(201,168,76,0.4);padding:0.4rem 0;display:none;z-index:200}
+.nav-links .has-sub:hover .sub,.nav-links .has-sub:focus-within .sub{display:block}
+.nav-links .has-sub>a::after{content:" \25BE";font-size:0.7rem;color:var(--gold)}
+.nav-links .sub a{display:block;padding:0.45rem 0.9rem;white-space:nowrap}
+.nav-links .has-sub{padding-bottom:0.4rem;margin-bottom:-0.4rem}
+@media(max-width:880px){
+  .nav-links .sub{position:static;display:flex;flex-direction:column;background:none;border:0;padding:0 0 0 0.9rem;min-width:0;margin:0}
+  .nav-links .sub a{padding:0.4rem 0}
+  .nav-links .sub a::before{content:"\21B3 ";color:var(--gold)}
+  .nav-links .has-sub{padding-bottom:0;margin-bottom:0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/" aria-label="Oludele Gbenro, home"><picture>
+    <source type="image/webp" srcset="/assets/img/logo-osg-on-dark.webp">
+    <img src="/assets/img/logo-osg-on-dark.png" width="79" height="40" alt="Oludele Samson Gbenro monogram">
+  </picture></a>
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
+  <ul class="nav-links" id="site-nav">
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#skills">Skills</a></li>
+    <li><a href="/#lead">What I lead</a></li>
+    <li class="has-sub"><a href="/#portfolio" aria-haspopup="true" aria-expanded="false">Portfolio</a>
+      <ul class="sub" aria-label="Portfolio submenu">
+        <li><a href="/gallery.html">Gallery</a></li>
+      </ul>
+    </li>
+    <li><a href="/ai-films/" aria-current="page" style="color:var(--gold)">AI Films</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/#testimonials">Testimonials</a></li>
+    <li><a href="/#contact">Contact</a></li>
+    <li><a href="https://www.behance.net/deleg15" target="_blank" style="color:var(--gold);font-weight:700">Behance ↗</a></li>
+  </ul>
+</nav>
+
+<main>
+<!-- AI FILMS -->
+<section id="ai-films">
+  <div class="eyebrow">AI Films</div>
+  <h1 class="section-title">Beyond The Shore</h1>
+  <div class="divider"></div>
+  <p class="films-intro">Beyond The Shore is a Ginspirations TV AI-animated series on TikTok, at <a href="https://www.tiktok.com/@ginspirations.tv" target="_blank" rel="noopener">@ginspirations.tv</a>. Abebi, a fish-seller in a town called Ekoro who learns engineering, is a lead character. The series also follows Zara, Kofi Mensah and Tunde. Its message is that your background doesn’t determine your future. Look for #BeyondTheShore and #abebiEkoro.</p>
+  <div class="films-grid">
+    <article class="film-card">
+      <div class="film-label">29 May 2026</div>
+      <h3 class="film-title"><a href="https://www.tiktok.com/@ginspirations.tv/video/7645240292177628436" target="_blank" rel="noopener">She wasn’t allowed in the classroom. One day, she would build her own. Meet Abebi.</a></h3>
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ginspirations.tv/video/7645240292177628436" data-video-id="7645240292177628436">
+        <section>
+          <a target="_blank" rel="noopener" title="@ginspirations.tv" href="https://www.tiktok.com/@ginspirations.tv?refer=embed">@ginspirations.tv</a>
+          <p>She wasn’t allowed in the classroom. One day, she would build her own. Meet Abebi.</p>
+          <a target="_blank" rel="noopener" href="https://www.tiktok.com/@ginspirations.tv/video/7645240292177628436">Watch on TikTok</a>
+        </section>
+      </blockquote>
+      <p class="film-fallback">If the video doesn’t load, <a href="https://www.tiktok.com/@ginspirations.tv/video/7645240292177628436" target="_blank" rel="noopener">watch it on TikTok</a>.</p>
+    </article>
+    <article class="film-card">
+      <div class="film-label">2 June 2026</div>
+      <h3 class="film-title"><a href="https://www.tiktok.com/@ginspirations.tv/video/7646774860969987348" target="_blank" rel="noopener">Scene 3</a></h3>
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ginspirations.tv/video/7646774860969987348" data-video-id="7646774860969987348">
+        <section>
+          <a target="_blank" rel="noopener" title="@ginspirations.tv" href="https://www.tiktok.com/@ginspirations.tv?refer=embed">@ginspirations.tv</a>
+          <p>Scene 3</p>
+          <a target="_blank" rel="noopener" href="https://www.tiktok.com/@ginspirations.tv/video/7646774860969987348">Watch on TikTok</a>
+        </section>
+      </blockquote>
+      <p class="film-fallback">If the video doesn’t load, <a href="https://www.tiktok.com/@ginspirations.tv/video/7646774860969987348" target="_blank" rel="noopener">watch it on TikTok</a>.</p>
+    </article>
+    <article class="film-card">
+      <div class="film-label">3 June 2026</div>
+      <h3 class="film-title"><a href="https://www.tiktok.com/@ginspirations.tv/video/7647075872893078805" target="_blank" rel="noopener">What do you think her life should look like?</a></h3>
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ginspirations.tv/video/7647075872893078805" data-video-id="7647075872893078805">
+        <section>
+          <a target="_blank" rel="noopener" title="@ginspirations.tv" href="https://www.tiktok.com/@ginspirations.tv?refer=embed">@ginspirations.tv</a>
+          <p>What do you think her life should look like? #abebiEkoro</p>
+          <a target="_blank" rel="noopener" href="https://www.tiktok.com/@ginspirations.tv/video/7647075872893078805">Watch on TikTok</a>
+        </section>
+      </blockquote>
+      <p class="film-fallback">If the video doesn’t load, <a href="https://www.tiktok.com/@ginspirations.tv/video/7647075872893078805" target="_blank" rel="noopener">watch it on TikTok</a>.</p>
+    </article>
+    <article class="film-card">
+      <div class="film-label">Episode 1 · 3 June 2026</div>
+      <h3 class="film-title"><a href="https://www.tiktok.com/@ginspirations.tv/video/7647133714274602247" target="_blank" rel="noopener">Beyond The Shore: “Are you Team Abebi or Team Robo-Griot?”</a></h3>
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ginspirations.tv/video/7647133714274602247" data-video-id="7647133714274602247">
+        <section>
+          <a target="_blank" rel="noopener" title="@ginspirations.tv" href="https://www.tiktok.com/@ginspirations.tv?refer=embed">@ginspirations.tv</a>
+          <p>Beyond The Shore: “Are you Team Abebi or Team Robo-Griot?” #Abebi #Ekoro #RoboGriot</p>
+          <a target="_blank" rel="noopener" href="https://www.tiktok.com/@ginspirations.tv/video/7647133714274602247">Watch on TikTok</a>
+        </section>
+      </blockquote>
+      <p class="film-fallback">If the video doesn’t load, <a href="https://www.tiktok.com/@ginspirations.tv/video/7647133714274602247" target="_blank" rel="noopener">watch it on TikTok</a>.</p>
+    </article>
+    <article class="film-card">
+      <div class="film-label">Episode 2 · 15 June 2026</div>
+      <h3 class="film-title"><a href="https://www.tiktok.com/@ginspirations.tv/video/7651341045229292816" target="_blank" rel="noopener">ZARA</a></h3>
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ginspirations.tv/video/7651341045229292816" data-video-id="7651341045229292816">
+        <section>
+          <a target="_blank" rel="noopener" title="@ginspirations.tv" href="https://www.tiktok.com/@ginspirations.tv?refer=embed">@ginspirations.tv</a>
+          <p>ZARA #AfroFuturism #GirlsInSTEM #WomenInTech #AfricanStories</p>
+          <a target="_blank" rel="noopener" href="https://www.tiktok.com/@ginspirations.tv/video/7651341045229292816">Watch on TikTok</a>
+        </section>
+      </blockquote>
+      <p class="film-fallback">If the video doesn’t load, <a href="https://www.tiktok.com/@ginspirations.tv/video/7651341045229292816" target="_blank" rel="noopener">watch it on TikTok</a>.</p>
+    </article>
+    <article class="film-card">
+      <div class="film-label">8 July 2026</div>
+      <h3 class="film-title"><a href="https://www.tiktok.com/@ginspirations.tv/video/7660219494392007956" target="_blank" rel="noopener">He came to Ekoro for just one year. One NYSC posting. One unfamiliar village. One plan: serve… and leave.</a></h3>
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ginspirations.tv/video/7660219494392007956" data-video-id="7660219494392007956">
+        <section>
+          <a target="_blank" rel="noopener" title="@ginspirations.tv" href="https://www.tiktok.com/@ginspirations.tv?refer=embed">@ginspirations.tv</a>
+          <p>He came to Ekoro for just one year. One NYSC posting. One unfamiliar village. One plan: serve… and leave. KOFI’S STORY: BUILT TO STAY. Coming Soon on Beyond the Shore — Guardians of Ekoro. #BeyondTheShore #KofiMensah #BuiltToStay</p>
+          <a target="_blank" rel="noopener" href="https://www.tiktok.com/@ginspirations.tv/video/7660219494392007956">Watch on TikTok</a>
+        </section>
+      </blockquote>
+      <p class="film-fallback">If the video doesn’t load, <a href="https://www.tiktok.com/@ginspirations.tv/video/7660219494392007956" target="_blank" rel="noopener">watch it on TikTok</a>.</p>
+    </article>
+    <article class="film-card">
+      <div class="film-label">10 July 2026</div>
+      <h3 class="film-title"><a href="https://www.tiktok.com/@ginspirations.tv/video/7660877371926433045" target="_blank" rel="noopener">He came to Ekoro to serve for one year… then leave. But something happened. KOFI’S STORY: BUILT TO STAY. Releasing today.</a></h3>
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ginspirations.tv/video/7660877371926433045" data-video-id="7660877371926433045">
+        <section>
+          <a target="_blank" rel="noopener" title="@ginspirations.tv" href="https://www.tiktok.com/@ginspirations.tv?refer=embed">@ginspirations.tv</a>
+          <p>He came to Ekoro to serve for one year… then leave. But something happened. KOFI’S STORY: BUILT TO STAY. RELEASING TODAY. #BeyondTheShore #GuardiansOfEkoro #BuiltToStay #KofiMensah</p>
+          <a target="_blank" rel="noopener" href="https://www.tiktok.com/@ginspirations.tv/video/7660877371926433045">Watch on TikTok</a>
+        </section>
+      </blockquote>
+      <p class="film-fallback">If the video doesn’t load, <a href="https://www.tiktok.com/@ginspirations.tv/video/7660877371926433045" target="_blank" rel="noopener">watch it on TikTok</a>.</p>
+    </article>
+    <article class="film-card">
+      <div class="film-label">Episode 3 · 10 July 2026</div>
+      <h3 class="film-title"><a href="https://www.tiktok.com/@ginspirations.tv/video/7660930321369550081" target="_blank" rel="noopener">KOFI’S STORY: BUILT TO STAY</a></h3>
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ginspirations.tv/video/7660930321369550081" data-video-id="7660930321369550081">
+        <section>
+          <a target="_blank" rel="noopener" title="@ginspirations.tv" href="https://www.tiktok.com/@ginspirations.tv?refer=embed">@ginspirations.tv</a>
+          <p>He came to Ekoro for one year of service… and planned to leave. This is the story of Kofi Mensah — The Engineer. KOFI’S STORY: BUILT TO STAY is now live. #BeyondTheShore #BuiltToStay #KofiMensah</p>
+          <a target="_blank" rel="noopener" href="https://www.tiktok.com/@ginspirations.tv/video/7660930321369550081">Watch on TikTok</a>
+        </section>
+      </blockquote>
+      <p class="film-fallback">If the video doesn’t load, <a href="https://www.tiktok.com/@ginspirations.tv/video/7660930321369550081" target="_blank" rel="noopener">watch it on TikTok</a>.</p>
+    </article>
+    <article class="film-card">
+      <div class="film-label">Episode 4 · 21 July 2026</div>
+      <h3 class="film-title"><a href="https://www.tiktok.com/@ginspirations.tv/video/7665068570199493909" target="_blank" rel="noopener">Beyond the Shore – Episode 4: THE BOY WHO COULD BUILD ANYTHING</a></h3>
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ginspirations.tv/video/7665068570199493909" data-video-id="7665068570199493909">
+        <section>
+          <a target="_blank" rel="noopener" title="@ginspirations.tv" href="https://www.tiktok.com/@ginspirations.tv?refer=embed">@ginspirations.tv</a>
+          <p>Everyone saw a poor village boy... until they discovered he could build what others couldn’t even imagine. Beyond the Shore – Episode 4: THE BOY WHO COULD BUILD ANYTHING is here. #BeyondTheShore #Tunde #TheBoyWhoCouldBuildAnything</p>
+          <a target="_blank" rel="noopener" href="https://www.tiktok.com/@ginspirations.tv/video/7665068570199493909">Watch on TikTok</a>
+        </section>
+      </blockquote>
+      <p class="film-fallback">If the video doesn’t load, <a href="https://www.tiktok.com/@ginspirations.tv/video/7665068570199493909" target="_blank" rel="noopener">watch it on TikTok</a>.</p>
+    </article>
+    <article class="film-card">
+      <div class="film-label">Episode 5 · Coming soon · 28 September 2026</div>
+      <h3 class="film-title"><a href="https://www.tiktok.com/@ginspirations.tv/video/7690664111625063686" target="_blank" rel="noopener">Something is waking up in Ekoro. Beyond The Shore, Episode 5, coming soon.</a></h3>
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ginspirations.tv/video/7690664111625063686" data-video-id="7690664111625063686">
+        <section>
+          <a target="_blank" rel="noopener" title="@ginspirations.tv" href="https://www.tiktok.com/@ginspirations.tv?refer=embed">@ginspirations.tv</a>
+          <p>Something is waking up in Ekoro. Four young Africans. One secret that could change the continent. Beyond The Shore, Episode 5, coming soon. #BeyondTheShore #AIAnimation</p>
+          <a target="_blank" rel="noopener" href="https://www.tiktok.com/@ginspirations.tv/video/7690664111625063686">Watch on TikTok</a>
+        </section>
+      </blockquote>
+      <p class="film-fallback">If the video doesn’t load, <a href="https://www.tiktok.com/@ginspirations.tv/video/7690664111625063686" target="_blank" rel="noopener">watch it on TikTok</a>.</p>
+    </article>
+    <article class="film-card">
+      <div class="film-label">Episode 5 · 7 October 2026</div>
+      <h3 class="film-title"><a href="https://www.tiktok.com/@ginspirations.tv/video/7693943866772262145" target="_blank" rel="noopener">Episode 5 is here. Something woke up in Ekoro, and nothing will be the same.</a></h3>
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@ginspirations.tv/video/7693943866772262145" data-video-id="7693943866772262145">
+        <section>
+          <a target="_blank" rel="noopener" title="@ginspirations.tv" href="https://www.tiktok.com/@ginspirations.tv?refer=embed">@ginspirations.tv</a>
+          <p>Episode 5 is here. Something woke up in Ekoro, and nothing will be the same. Catch Episodes 1–4 on our page. #BeyondTheShore #Afrofuturism #AIAnimation</p>
+          <a target="_blank" rel="noopener" href="https://www.tiktok.com/@ginspirations.tv/video/7693943866772262145">Watch on TikTok</a>
+        </section>
+      </blockquote>
+      <p class="film-fallback">If the video doesn’t load, <a href="https://www.tiktok.com/@ginspirations.tv/video/7693943866772262145" target="_blank" rel="noopener">watch it on TikTok</a>.</p>
+    </article>
+  </div>
+  <p class="films-actions"><a class="btn-primary" href="https://www.tiktok.com/@ginspirations.tv" target="_blank" rel="noopener">Watch the full series on TikTok</a></p>
+</section>
+</main>
+
+<footer>
+  <div class="footer-name">OLUDELE SAMSON GBENRO</div>
+  <div class="footer-links">
+    <a href="/#about">About</a>
+    <a href="/#skills">Skills</a>
+    <a href="/#lead">What I lead</a>
+    <a href="/#portfolio">Portfolio</a>
+    <a href="/gallery.html">Gallery</a>
+    <a href="/ai-films/">AI Films</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#testimonials">Testimonials</a>
+    <a href="mailto:oludele.gbenro@gmail.com">Email</a>
+    <a href="https://www.behance.net/deleg15" target="_blank">Behance</a>
+    <a href="https://linkedin.com/in/oludelegbenro" target="_blank">LinkedIn</a>
+  </div>
+  <div class="footer-copy">© 2026 Oludele Samson Gbenro · Head of Product Management & Brand Communication · Lagos, Nigeria</div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.nav-toggle');
+  var links=document.querySelector('#site-nav');
+  if(btn && links){
+    btn.addEventListener('click', function(){
+      var open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded', open?'false':'true');
+      links.classList.toggle('is-open', !open);
+    });
+    links.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        if(window.matchMedia('(max-width:880px)').matches){
+          btn.setAttribute('aria-expanded','false');
+          links.classList.remove('is-open');
+        }
+      });
+    });
+  }
+  document.querySelectorAll('.has-sub').forEach(function(li){
+    var t=li.querySelector(':scope > a');
+    if(!t) return;
+    if(!t.hasAttribute('aria-expanded')) t.setAttribute('aria-expanded','false');
+    function open(){t.setAttribute('aria-expanded','true');}
+    function close(){t.setAttribute('aria-expanded','false');}
+    li.addEventListener('mouseenter', open);
+    li.addEventListener('mouseleave', close);
+    li.addEventListener('focusin', open);
+    li.addEventListener('focusout', function(e){
+      if(!li.contains(e.relatedTarget)) close();
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var section=document.getElementById('ai-films');
+  if(!section) return;
+  var loaded=false;
+  function loadEmbed(){
+    if(loaded) return;
+    loaded=true;
+    var s=document.createElement('script');
+    s.src='https://www.tiktok.com/embed.js';
+    s.async=true;
+    document.body.appendChild(s);
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      if(entries.some(function(e){return e.isIntersecting;})){
+        loadEmbed();
+        io.disconnect();
+      }
+    },{rootMargin:'240px 0px'});
+    io.observe(section);
+  } else {
+    loadEmbed();
+  }
+})();
+</script>
+<script src="/assets/js/december-popup.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ed37141234864c09a4eef9b2cd241694"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
