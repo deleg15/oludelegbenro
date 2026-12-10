@@ -259,7 +259,7 @@ def nav_html(current: str) -> str:
 {item("/#about", "About", "about")}
 {item("/#skills", "Skills", "skills")}
 {item("/#lead", "What I lead", "lead")}
-    <li class="has-sub"><a href="/#portfolio" aria-haspopup="true" aria-expanded="false">Portfolio</a>
+    <li class="has-sub"><a href="/portfolio/" aria-haspopup="true" aria-expanded="false">Portfolio</a>
       <ul class="sub" aria-label="Portfolio submenu">
         <li><a href="/gallery.html"{gal_cur}>Gallery</a></li>
       </ul>
@@ -282,7 +282,7 @@ def footer_html() -> str:
     <a href="/#about">About</a>
     <a href="/#skills">Skills</a>
     <a href="/#lead">What I lead</a>
-    <a href="/#portfolio">Portfolio</a>
+    <a href="/portfolio/">Portfolio</a>
     <a href="/gallery.html">Gallery</a>
     <a href="/ai-films/">AI Films</a>
     <a href="/blog/">Blog</a>
@@ -543,6 +543,7 @@ def write_sitemap(posts: list[dict]) -> None:
     urls = [
         (f"{SITE}/", None, "weekly", "1.0"),
         (f"{SITE}/gallery.html", None, "monthly", "0.7"),
+        (f"{SITE}/portfolio/", None, "monthly", "0.8"),
         (f"{SITE}/ai-films/", None, "monthly", "0.7"),
         (f"{SITE}/blog/", latest, "daily", "0.8"),
     ]
