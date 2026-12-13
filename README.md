@@ -15,3 +15,11 @@ That command compresses the 1080×1080 card (JPG + WebP, under 300 KB), creates 
 - Optional `--slug` overrides the URL slug derived from the title.
 - Hashtags should be on the last line of the markdown, for example `#Leadership #SMEs`.
 - To regenerate pages from `blog/posts.json` without adding a post: `python3 scripts/add_blog_post.py --rebuild`.
+
+## SEO
+
+SEO tags, JSON-LD, the sitemap, robots.txt, the RSS feed and the 404 page are generated, not hand-edited:
+
+- Blog pages, /blog/, sitemap.xml, robots.txt, feed.xml and 404.html: `python3 scripts/add_blog_post.py --rebuild` (shared helpers in `scripts/seo.py`; every new post gets a unique title, meta description, canonical, Open Graph/Twitter tags and BlogPosting JSON-LD automatically).
+- Hand-written pages (home, portfolio, gallery, AI films): `python3 scripts/apply_seo_static.py` refreshes their managed SEO block (between the `seo:start` and `seo:end` comments). Edit titles and descriptions in that script, then re-run it and the rebuild above so sitemap dates stay current.
+
