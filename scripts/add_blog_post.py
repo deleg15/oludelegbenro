@@ -28,6 +28,7 @@ from pathlib import Path
 from PIL import Image
 
 import seo
+import socials
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -277,10 +278,16 @@ def nav_html(current: str) -> str:
 """
 
 
+SOCIAL_FOOTER = socials.social_icons_html("footer-socials-footer", "  ")
+
+
 def footer_html() -> str:
-    return """\
+    return f"""\
 <footer>
+  <div class="footer-brand">
   <div class="footer-name">OLUDELE SAMSON GBENRO</div>
+{SOCIAL_FOOTER}
+  </div>
   <div class="footer-links">
     <a href="/#about">About</a>
     <a href="/#skills">Skills</a>
@@ -292,8 +299,6 @@ def footer_html() -> str:
     <a href="/#testimonials">Testimonials</a>
     <a href="/#contact">Contact</a>
     <a href="mailto:oludele.gbenro@gmail.com">Email</a>
-    <a href="https://www.behance.net/deleg15" target="_blank" rel="noopener">Behance</a>
-    <a href="https://www.linkedin.com/in/oludelegbenro" target="_blank" rel="noopener">LinkedIn</a>
   </div>
   <div class="footer-copy">&copy; 2026 Oludele Samson Gbenro · Head of Product Management &amp; Brand Communication · Lagos, Nigeria</div>
 </footer>
