@@ -27,7 +27,10 @@ from pathlib import Path
 
 from PIL import Image
 
+import seo
+
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 SITE = "https://oludelegbenro.com"
 POSTS_PATH = ROOT / "blog" / "posts.json"
 ASSETS = ROOT / "assets" / "blog"
@@ -298,7 +301,41 @@ def footer_html() -> str:
 
 
 def page_shell(title: str, description: str, canonical: str, og_image: str,
-               og_w: int, og_h: int, og_alt: str, body: str, og_type: str = "website") -> str:
+               og_w: int, og_h: int, og_alt: str, body: str, og_type: str = "website",
+               jsonld: list[dict] | None = None, extra_meta: str = "",
+               nav_current: str = "blog", noindex: bool = False) -> str:
+    if noindex:
+        robots = '<meta name="robots" content="noindex,follow">\n'
+        extras = f'<meta name="theme-color" content="{seo.THEME_COLOR}">\n'
+        social = ""
+    else:
+        robots = ""
+        extras = seo.head_extras() + "\n"
+        social = (
+            f'<meta property="og:site_name" content="Oludele Gbenro">\n'
+            f'<meta property="og:locale" content="en_GB">\n'
+            f'<meta property="og:title" content="{esc(title)}">\n'
+            f'<meta property="og:description" content="{esc(description)}">\n'
+            f'<meta property="og:url" content="{esc(canonical)}">\n'
+            f'<meta property="og:image" content="{esc(og_image)}">\n'
+            f'<meta property="og:image:secure_url" content="{esc(og_image)}">\n'
+            f'<meta property="og:image:type" content="image/jpeg">\n'
+            f'<meta property="og:image:width" content="{og_w}">\n'
+            f'<meta property="og:image:height" content="{og_h}">\n'
+            f'<meta property="og:image:alt" content="{esc(og_alt)}">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n'
+            f'<meta name="twitter:title" content="{esc(title)}">\n'
+            f'<meta name="twitter:description" content="{esc(description)}">\n'
+            f'<meta name="twitter:image" content="{esc(og_image)}">\n'
+            f'<meta name="twitter:image:alt" content="{esc(og_alt)}">\n'
+        )
+    og_type_tag = "" if noindex else f'<meta property="og:type" content="{esc(og_type)}">\n'
+    ld = ""
+    if jsonld:
+        ld = seo.ld_script({"@context": "https://schema.org", "@graph": jsonld}) + "\n"
+    # rss link is already part of icon_links(); head_extras adds a second one, so drop it here.
+    extras = "\n".join(l for l in extras.split("\n") if "application/rss+xml" not in l)
+    extras = extras + "\n" if extras and not extras.endswith("\n") else extras
     return f"""\
 <!DOCTYPE html>
 <html lang="en">
@@ -307,25 +344,10 @@ def page_shell(title: str, description: str, canonical: str, og_image: str,
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-{icon_links()}<link rel="canonical" href="{esc(canonical)}">
-<meta property="og:type" content="{esc(og_type)}">
-<meta property="og:site_name" content="Oludele Gbenro">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(description)}">
-<meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="{esc(og_image)}">
-<meta property="og:image:secure_url" content="{esc(og_image)}">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="{og_w}">
-<meta property="og:image:height" content="{og_h}">
-<meta property="og:image:alt" content="{esc(og_alt)}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{esc(title)}">
-<meta name="twitter:description" content="{esc(description)}">
-<meta name="twitter:image" content="{esc(og_image)}">
-</head>
+{robots}{extras}{icon_links()}<link rel="canonical" href="{esc(canonical)}">
+{og_type_tag}{social}{extra_meta}{ld}</head>
 <body>
-{nav_html('blog')}
+{nav_html(nav_current)}
 <main>
 {body}
 </main>
@@ -373,16 +395,18 @@ def render_body(paragraphs: list[str]) -> str:
 def write_index(posts: list[str] | list[dict]) -> None:
     posts = sorted(posts, key=lambda p: p["date"], reverse=True)
     cards = []
-    for p in posts:
+    for n, p in enumerate(posts):
         url = f"/blog/{p['slug']}/"
         img = "/" + p["image"]
+        lazy = 'loading="lazy" decoding="async"' if n >= 2 else 'fetchpriority="high" decoding="async"'
+
         img_w = p.get("image_webp", p["image"].rsplit(".", 1)[0] + ".webp")
         cards.append(f"""\
     <article class="blog-card">
       <a class="card-img" href="{esc(url)}">
         <picture>
           <source type="image/webp" srcset="/{esc(img_w)}">
-          <img src="{esc(img)}" width="{p['width']}" height="{p['height']}" alt="{esc(p['title'])}" loading="lazy" decoding="async">
+          <img src="{esc(img)}" width="{p['width']}" height="{p['height']}" alt="{esc(p['title'])}" {lazy}>
         </picture>
       </a>
       <div class="blog-card-body">
@@ -404,11 +428,43 @@ def write_index(posts: list[str] | list[dict]) -> None:
   <p class="rss-link">Subscribe by <a href="/blog/feed.xml">RSS feed</a>.</p>
 </div>
 """
-    desc = "Leadership notes by Oludele Gbenro: daily lessons on leading yourself, your team and your work."
+    desc = (
+        "Leadership blog by Oludele Gbenro, a Lagos-based brand and product leader: "
+        "daily lessons on leading yourself, your team and your work."
+    )
+    blog_url = f"{SITE}/blog/"
+    index_title = "Leadership Blog | Oludele Gbenro"
+    graph = [
+        seo.website_node(),
+        seo.person_node(),
+        seo.breadcrumb_node(blog_url, [("Home", f"{SITE}/"), ("Blog", blog_url)]),
+        {
+            "@type": "Blog",
+            "@id": f"{blog_url}#blog",
+            "url": blog_url,
+            "name": "Oludele Gbenro: Leadership Notes",
+            "description": desc,
+            "inLanguage": "en",
+            "isPartOf": {"@id": seo.WEBSITE_ID},
+            "author": {"@id": seo.PERSON_ID},
+            "publisher": {"@id": seo.PERSON_ID},
+            "breadcrumb": {"@id": f"{blog_url}#breadcrumb"},
+            "blogPost": [
+                {
+                    "@type": "BlogPosting",
+                    "headline": p["title"],
+                    "url": f"{SITE}/blog/{p['slug']}/",
+                    "datePublished": f"{p['date']}T12:30:00{seo.LOCAL_TZ}",
+                }
+                for p in posts
+            ],
+        },
+    ]
     html_out = page_shell(
-        title="Blog | Oludele Gbenro",
+        title=index_title,
         description=desc,
-        canonical=f"{SITE}/blog/",
+        canonical=blog_url,
+        jsonld=graph,
         og_image=f"{SITE}/{posts[0]['image']}" if posts else f"{SITE}/assets/img/og-image.jpg",
         og_w=posts[0]["width"] if posts else 1200,
         og_h=posts[0]["height"] if posts else 627,
@@ -419,6 +475,11 @@ def write_index(posts: list[str] | list[dict]) -> None:
     dest = ROOT / "blog" / "index.html"
     dest.write_text(html_out)
     print(f"  wrote {dest.relative_to(ROOT)}")
+
+
+def trim_headline(title: str) -> str:
+    """BlogPosting headlines are best kept under 110 characters."""
+    return seo.trim(title, 110)
 
 
 def write_post_pages(posts: list[dict]) -> None:
@@ -447,6 +508,10 @@ def write_post_pages(posts: list[dict]) -> None:
 
         img = p["image"]
         img_w = p.get("image_webp", img.rsplit(".", 1)[0] + ".webp")
+        post_url = f"{SITE}/blog/{p['slug']}/"
+        published = f"{p['date']}T12:30:00{seo.LOCAL_TZ}"
+        page_title = seo.seo_title(p["title"])
+        desc = seo.seo_description(p["paragraphs"], p["title"])
         body = f"""\
 <div class="blog-wrap">
   <article class="post">
@@ -456,7 +521,7 @@ def write_post_pages(posts: list[dict]) -> None:
     <div class="post-hero">
       <picture>
         <source type="image/webp" srcset="/{esc(img_w)}">
-        <img src="/{esc(img)}" width="{p['width']}" height="{p['height']}" alt="{esc(p['title'])}">
+        <img src="/{esc(img)}" width="{p['width']}" height="{p['height']}" alt="{esc(p['title'])}: leadership note by Oludele Gbenro" fetchpriority="high" decoding="async">
       </picture>
     </div>
     <div class="post-body">
@@ -476,17 +541,59 @@ def write_post_pages(posts: list[dict]) -> None:
   </article>
 </div>
 """
-        desc = p["excerpt"]
+        words = len(" ".join(p["paragraphs"]).split())
+        posting = {
+            "@type": "BlogPosting",
+            "@id": f"{post_url}#article",
+            "headline": trim_headline(p["title"]),
+            "description": desc,
+            "url": post_url,
+            "mainEntityOfPage": {"@type": "WebPage", "@id": post_url},
+            "image": {
+                "@type": "ImageObject",
+                "url": f"{SITE}/{p['image']}",
+                "width": p["width"],
+                "height": p["height"],
+            },
+            "datePublished": published,
+            "dateModified": published,
+            "inLanguage": "en",
+            "wordCount": words,
+            "author": {"@id": seo.PERSON_ID},
+            "publisher": {"@id": seo.PERSON_ID},
+            "isPartOf": {"@id": f"{SITE}/blog/#blog"},
+        }
+        if p.get("hashtags"):
+            posting["keywords"] = ", ".join(t for t in p["hashtags"] if t.lower() != "linkedin")
+            posting["articleSection"] = "Leadership"
+        graph = [
+            seo.website_node(),
+            seo.person_node(),
+            seo.breadcrumb_node(
+                post_url,
+                [("Home", f"{SITE}/"), ("Blog", f"{SITE}/blog/"), (p["title"], post_url)],
+            ),
+            posting,
+        ]
+        art_meta = (
+            f'<meta property="article:published_time" content="{published}">\n'
+            f'<meta property="article:modified_time" content="{published}">\n'
+            f'<meta property="article:author" content="{SITE}/">\n'
+            '<meta property="article:section" content="Leadership">\n'
+            + "".join(f'<meta property="article:tag" content="{esc(t)}">\n' for t in p.get("hashtags", []) if t.lower() != "linkedin")
+        )
         html_out = page_shell(
-            title=f"{p['title']} | Oludele Gbenro",
+            title=page_title,
             description=desc,
-            canonical=f"{SITE}/blog/{p['slug']}/",
+            canonical=post_url,
             og_image=f"{SITE}/{p['image']}",
             og_w=p["width"],
             og_h=p["height"],
             og_alt=p["title"],
             body=body,
             og_type="article",
+            jsonld=graph,
+            extra_meta=art_meta,
         )
         dest = ROOT / "blog" / p["slug"] / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -513,6 +620,8 @@ def write_feed(posts: list[dict]) -> None:
       <link>{url}</link>
       <guid>{url}</guid>
       <pubDate>{rfc822(p['date'])}</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+{chr(10).join('      <category>' + esc(t) + '</category>' for t in p.get('hashtags', []))}
       <description><![CDATA[
         <p><img src="{img}" alt="{esc(p['title'])}" width="{p['width']}" height="{p['height']}"></p>
         {desc}
@@ -521,11 +630,12 @@ def write_feed(posts: list[dict]) -> None:
     built = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).strftime("%a, %d %b %Y %H:%M:%S +0100")
     xml = f"""\
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Oludele Gbenro — Blog</title>
     <link>{SITE}/blog/</link>
-    <description>Leadership notes by Oludele Gbenro.</description>
+    <atom:link href="{SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Leadership notes by Oludele Gbenro, Lagos, Nigeria.</description>
     <language>en</language>
     <lastBuildDate>{built}</lastBuildDate>
 {chr(10).join(items)}
@@ -537,25 +647,25 @@ def write_feed(posts: list[dict]) -> None:
     print(f"  wrote {dest.relative_to(ROOT)}")
 
 
+STATIC_PAGES = [
+    # (url path, file used for lastmod)
+    ("/", "index.html"),
+    ("/portfolio/", "portfolio/index.html"),
+    ("/gallery.html", "gallery.html"),
+    ("/ai-films/", "ai-films/index.html"),
+]
+
+
 def write_sitemap(posts: list[dict]) -> None:
     posts = sorted(posts, key=lambda p: p["date"], reverse=True)
     latest = posts[0]["date"] if posts else dt.date.today().isoformat()
-    urls = [
-        (f"{SITE}/", None, "weekly", "1.0"),
-        (f"{SITE}/gallery.html", None, "monthly", "0.7"),
-        (f"{SITE}/portfolio/", None, "monthly", "0.8"),
-        (f"{SITE}/ai-films/", None, "monthly", "0.7"),
-        (f"{SITE}/blog/", latest, "daily", "0.8"),
-    ]
+    urls = [(f"{SITE}{path}", seo.static_lastmod(f)) for path, f in STATIC_PAGES]
+    urls.append((f"{SITE}/blog/", latest))
     for p in posts:
-        urls.append((f"{SITE}/blog/{p['slug']}/", p["date"], "monthly", "0.7"))
+        urls.append((f"{SITE}/blog/{p['slug']}/", p["date"]))
 
-    def url_el(loc, lastmod, freq, pri):
-        lm = f"    <lastmod>{lastmod}</lastmod>\n" if lastmod else ""
-        return (
-            f"  <url>\n    <loc>{loc}</loc>\n{lm}"
-            f"    <changefreq>{freq}</changefreq>\n    <priority>{pri}</priority>\n  </url>"
-        )
+    def url_el(loc: str, lastmod: str) -> str:
+        return f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lastmod}</lastmod>\n  </url>"
 
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -565,6 +675,34 @@ def write_sitemap(posts: list[dict]) -> None:
     )
     dest = ROOT / "sitemap.xml"
     dest.write_text(xml)
+    print(f"  wrote {dest.relative_to(ROOT)} ({len(urls)} URLs)")
+
+
+def write_404() -> None:
+    """Custom 404 page (GitHub Pages serves /404.html for unknown URLs). Not indexed."""
+    body = """\
+<div class="blog-wrap">
+  <div class="eyebrow">Page not found</div>
+  <h1 class="section-title">This page does not exist.</h1>
+  <div class="divider"></div>
+  <p class="blog-intro">The link may be old or mistyped. Try one of these instead:</p>
+  <p class="blog-intro"><a href="/">Home</a> · <a href="/portfolio/">Portfolio</a> · <a href="/blog/">Leadership blog</a> · <a href="/gallery.html">Design gallery</a> · <a href="/#contact">Contact</a></p>
+</div>
+"""
+    html_out = page_shell(
+        title="Page not found | Oludele Gbenro",
+        description="This page could not be found.",
+        canonical=f"{SITE}/404.html",
+        og_image=seo.DEFAULT_OG_IMAGE,
+        og_w=1200,
+        og_h=627,
+        og_alt="Oludele Gbenro",
+        body=body,
+        noindex=True,
+        nav_current="",
+    ).replace(f'<link rel="canonical" href="{SITE}/404.html">\n', "")
+    dest = ROOT / "404.html"
+    dest.write_text(html_out)
     print(f"  wrote {dest.relative_to(ROOT)}")
 
 
@@ -588,6 +726,7 @@ def rebuild(posts: list[dict]) -> None:
     write_feed(posts)
     write_sitemap(posts)
     write_robots()
+    write_404()
 
 
 def add_post(md_path: Path, img_path: Path, date: str, title: str | None, slug: str | None) -> None:

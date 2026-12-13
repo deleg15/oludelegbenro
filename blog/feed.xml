@@ -1,16 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Oludele Gbenro — Blog</title>
     <link>https://oludelegbenro.com/blog/</link>
-    <description>Leadership notes by Oludele Gbenro.</description>
+    <atom:link href="https://oludelegbenro.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Leadership notes by Oludele Gbenro, Lagos, Nigeria.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 12:37:14 +0100</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 22:04:38 +0100</lastBuildDate>
     <item>
       <title>Understanding people is how you keep staff and customers</title>
       <link>https://oludelegbenro.com/blog/understanding-people-is-how-you-keep-staff-and-customers/</link>
       <guid>https://oludelegbenro.com/blog/understanding-people-is-how-you-keep-staff-and-customers/</guid>
       <pubDate>Sun, 13 Dec 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Leadership</category>
+      <category>CEO</category>
+      <category>ThoughtLeadership</category>
+      <category>PersonalBranding</category>
+      <category>BrandStrategy</category>
+      <category>ExecutivePresence</category>
+      <category>BusinessGrowth</category>
+      <category>LinkedIn</category>
+      <category>Empathy</category>
+      <category>CustomerExperience</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/understanding-people-is-how-you-keep-staff-and-customers.jpg" alt="Understanding people is how you keep staff and customers" width="1080" height="1080"></p>
         <p>Empathy is not softness.</p>
@@ -33,6 +45,17 @@
       <link>https://oludelegbenro.com/blog/leaders-who-ask-what-do-you-think-build-thinkers-not-order-takers/</link>
       <guid>https://oludelegbenro.com/blog/leaders-who-ask-what-do-you-think-build-thinkers-not-order-takers/</guid>
       <pubDate>Sat, 12 Dec 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Leadership</category>
+      <category>CEO</category>
+      <category>ThoughtLeadership</category>
+      <category>PersonalBranding</category>
+      <category>BrandStrategy</category>
+      <category>ExecutivePresence</category>
+      <category>BusinessGrowth</category>
+      <category>LinkedIn</category>
+      <category>Listening</category>
+      <category>TeamCulture</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/leaders-who-ask-what-do-you-think-build-thinkers-not-order-takers.jpg" alt="Leaders who ask &quot;what do you think?&quot; build thinkers, not order-takers" width="1080" height="1080"></p>
         <p>Some leaders fill every silence with an answer.</p>
@@ -58,6 +81,17 @@
       <link>https://oludelegbenro.com/blog/leading-in-hard-seasons/</link>
       <guid>https://oludelegbenro.com/blog/leading-in-hard-seasons/</guid>
       <pubDate>Fri, 11 Dec 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Leadership</category>
+      <category>CEO</category>
+      <category>ThoughtLeadership</category>
+      <category>PersonalBranding</category>
+      <category>BrandStrategy</category>
+      <category>ExecutivePresence</category>
+      <category>BusinessGrowth</category>
+      <category>LinkedIn</category>
+      <category>Resilience</category>
+      <category>TeamCulture</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/leading-in-hard-seasons.jpg" alt="In tough times people need honesty, presence and a next step" width="1080" height="1080"></p>
         <p>December can be heavy.</p>
@@ -82,6 +116,17 @@
       <link>https://oludelegbenro.com/blog/people-follow-the-leader-they-can-predict-not-the-one-who-dazzles/</link>
       <guid>https://oludelegbenro.com/blog/people-follow-the-leader-they-can-predict-not-the-one-who-dazzles/</guid>
       <pubDate>Thu, 10 Dec 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Leadership</category>
+      <category>CEO</category>
+      <category>ThoughtLeadership</category>
+      <category>PersonalBranding</category>
+      <category>BrandStrategy</category>
+      <category>ExecutivePresence</category>
+      <category>BusinessGrowth</category>
+      <category>LinkedIn</category>
+      <category>Consistency</category>
+      <category>Trust</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/people-follow-the-leader-they-can-predict-not-the-one-who-dazzles.jpg" alt="People follow the leader they can predict, not the one who dazzles" width="1080" height="1080"></p>
         <p>People do not follow the loudest leader in the room.</p>
@@ -109,6 +154,17 @@
       <link>https://oludelegbenro.com/blog/meetings-that-respect-peoples-time/</link>
       <guid>https://oludelegbenro.com/blog/meetings-that-respect-peoples-time/</guid>
       <pubDate>Wed, 09 Dec 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Leadership</category>
+      <category>CEO</category>
+      <category>ThoughtLeadership</category>
+      <category>PersonalBranding</category>
+      <category>BrandStrategy</category>
+      <category>ExecutivePresence</category>
+      <category>BusinessGrowth</category>
+      <category>LinkedIn</category>
+      <category>Meetings</category>
+      <category>Productivity</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/meetings-that-respect-peoples-time.jpg" alt="Meetings that respect people&#x27;s time" width="1080" height="1080"></p>
         <p>A meeting is not a ritual.</p>
@@ -131,6 +187,17 @@
       <link>https://oludelegbenro.com/blog/the-power-of-i-was-wrong/</link>
       <guid>https://oludelegbenro.com/blog/the-power-of-i-was-wrong/</guid>
       <pubDate>Tue, 08 Dec 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Leadership</category>
+      <category>CEO</category>
+      <category>ThoughtLeadership</category>
+      <category>PersonalBranding</category>
+      <category>BrandStrategy</category>
+      <category>ExecutivePresence</category>
+      <category>BusinessGrowth</category>
+      <category>LinkedIn</category>
+      <category>Humility</category>
+      <category>TeamCulture</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/the-power-of-i-was-wrong.jpg" alt="The power of &quot;I was wrong&quot;" width="1080" height="1080"></p>
         <p>Many leaders would rather defend a decision than revisit it.</p>
@@ -158,6 +225,17 @@
       <link>https://oludelegbenro.com/blog/do-exceedingly-and-abundantly-this-week/</link>
       <guid>https://oludelegbenro.com/blog/do-exceedingly-and-abundantly-this-week/</guid>
       <pubDate>Mon, 07 Dec 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Leadership</category>
+      <category>CEO</category>
+      <category>ThoughtLeadership</category>
+      <category>PersonalBranding</category>
+      <category>BrandStrategy</category>
+      <category>ExecutivePresence</category>
+      <category>BusinessGrowth</category>
+      <category>LinkedIn</category>
+      <category>MondayMotivation</category>
+      <category>YearEnd</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/do-exceedingly-and-abundantly-this-week.jpg" alt="Do exceedingly and abundantly this week" width="1080" height="1080"></p>
         <p>It is Monday, and December can tempt you to coast.</p>
@@ -181,6 +259,17 @@
       <link>https://oludelegbenro.com/blog/your-standards-are-what-you-tolerate/</link>
       <guid>https://oludelegbenro.com/blog/your-standards-are-what-you-tolerate/</guid>
       <pubDate>Sun, 06 Dec 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Leadership</category>
+      <category>CEO</category>
+      <category>ThoughtLeadership</category>
+      <category>PersonalBranding</category>
+      <category>BrandStrategy</category>
+      <category>ExecutivePresence</category>
+      <category>BusinessGrowth</category>
+      <category>LinkedIn</category>
+      <category>CompanyCulture</category>
+      <category>Accountability</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/your-standards-are-what-you-tolerate.jpg" alt="Your standards are what you tolerate" width="1080" height="1080"></p>
         <p>The culture of your team is not the poster on the wall.</p>
@@ -205,6 +294,17 @@
       <link>https://oludelegbenro.com/blog/hire-for-attitude-train-for-skill/</link>
       <guid>https://oludelegbenro.com/blog/hire-for-attitude-train-for-skill/</guid>
       <pubDate>Sat, 05 Dec 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Leadership</category>
+      <category>CEO</category>
+      <category>ThoughtLeadership</category>
+      <category>PersonalBranding</category>
+      <category>BrandStrategy</category>
+      <category>ExecutivePresence</category>
+      <category>BusinessGrowth</category>
+      <category>LinkedIn</category>
+      <category>Hiring</category>
+      <category>TeamCulture</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/hire-for-attitude-train-for-skill.jpg" alt="Hire for attitude, train for skill" width="1080" height="1080"></p>
         <p>You can teach someone the system.</p>
@@ -229,6 +329,12 @@
       <link>https://oludelegbenro.com/blog/december-is-not-a-write-off-its-the-last-lap/</link>
       <guid>https://oludelegbenro.com/blog/december-is-not-a-write-off-its-the-last-lap/</guid>
       <pubDate>Tue, 01 Dec 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Ginspirations</category>
+      <category>Leadership</category>
+      <category>YearEnd</category>
+      <category>December</category>
+      <category>Focus</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/december-is-not-a-write-off-its-the-last-lap.jpg" alt="December is not a write-off. It&#x27;s the last lap." width="1080" height="1080"></p>
         <p>It is 1 December.</p>
@@ -256,6 +362,12 @@
       <link>https://oludelegbenro.com/blog/if-every-decision-waits-for-you-your-business-can-only-grow-as-fast-as-you/</link>
       <guid>https://oludelegbenro.com/blog/if-every-decision-waits-for-you-your-business-can-only-grow-as-fast-as-you/</guid>
       <pubDate>Mon, 30 Nov 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Ginspirations</category>
+      <category>Leadership</category>
+      <category>Founders</category>
+      <category>Entrepreneurship</category>
+      <category>SMEs</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/if-every-decision-waits-for-you-your-business-can-only-grow-as-fast-as-you.jpg" alt="If every decision waits for you, your business can only grow as fast as you" width="1080" height="1080"></p>
         <p>Many founders are proud to say:</p>
@@ -286,6 +398,12 @@
       <link>https://oludelegbenro.com/blog/patience-is-not-a-lower-standard/</link>
       <guid>https://oludelegbenro.com/blog/patience-is-not-a-lower-standard/</guid>
       <pubDate>Sun, 29 Nov 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Ginspirations</category>
+      <category>Leadership</category>
+      <category>Patience</category>
+      <category>Mentoring</category>
+      <category>TeamDevelopment</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/patience-is-not-a-lower-standard.jpg" alt="Patience is not a lower standard" width="1080" height="1080"></p>
         <p>A farmer does not shout at the maize to grow faster.</p>
@@ -313,6 +431,12 @@
       <link>https://oludelegbenro.com/blog/your-calendar-shows-your-real-priorities/</link>
       <guid>https://oludelegbenro.com/blog/your-calendar-shows-your-real-priorities/</guid>
       <pubDate>Sat, 28 Nov 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Ginspirations</category>
+      <category>Leadership</category>
+      <category>TimeManagement</category>
+      <category>Priorities</category>
+      <category>PeopleFirst</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/your-calendar-shows-your-real-priorities.jpg" alt="Your calendar shows your real priorities" width="1080" height="1080"></p>
         <p>Open your calendar for next week.</p>
@@ -344,6 +468,12 @@
       <link>https://oludelegbenro.com/blog/vague-criticism-shrinks-people/</link>
       <guid>https://oludelegbenro.com/blog/vague-criticism-shrinks-people/</guid>
       <pubDate>Fri, 27 Nov 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Ginspirations</category>
+      <category>Leadership</category>
+      <category>Feedback</category>
+      <category>TGIF</category>
+      <category>PeopleDevelopment</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/vague-criticism-shrinks-people.jpg" alt="Vague criticism shrinks people" width="1080" height="1080"></p>
         <p>&quot;Good job.&quot;</p>
@@ -370,6 +500,12 @@
       <link>https://oludelegbenro.com/blog/the-best-leaders-speak-last/</link>
       <guid>https://oludelegbenro.com/blog/the-best-leaders-speak-last/</guid>
       <pubDate>Thu, 26 Nov 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Ginspirations</category>
+      <category>Leadership</category>
+      <category>ActiveListening</category>
+      <category>Communication</category>
+      <category>EmotionalIntelligence</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/the-best-leaders-speak-last.jpg" alt="The best leaders speak last" width="1080" height="1080"></p>
         <p>In many meetings, the most senior person speaks first.</p>
@@ -397,6 +533,12 @@
       <link>https://oludelegbenro.com/blog/customer-experience-starts-in-the-staff-room/</link>
       <guid>https://oludelegbenro.com/blog/customer-experience-starts-in-the-staff-room/</guid>
       <pubDate>Wed, 25 Nov 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Ginspirations</category>
+      <category>Leadership</category>
+      <category>CustomerExperience</category>
+      <category>TeamCulture</category>
+      <category>SMEs</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/customer-experience-starts-in-the-staff-room.jpg" alt="Customer experience starts in the staff room" width="1080" height="1080"></p>
         <p>Your customers will never read your values statement.</p>
@@ -421,6 +563,12 @@
       <link>https://oludelegbenro.com/blog/delegation-is-ownership-not-dumping/</link>
       <guid>https://oludelegbenro.com/blog/delegation-is-ownership-not-dumping/</guid>
       <pubDate>Tue, 24 Nov 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Ginspirations</category>
+      <category>Leadership</category>
+      <category>Delegation</category>
+      <category>Entrepreneurship</category>
+      <category>SMEs</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/delegation-is-ownership-not-dumping.jpg" alt="Delegation is ownership, not dumping" width="1080" height="1080"></p>
         <p>There is a difference between delegating and dumping.</p>
@@ -446,6 +594,12 @@
       <link>https://oludelegbenro.com/blog/clarity-is-kindness/</link>
       <guid>https://oludelegbenro.com/blog/clarity-is-kindness/</guid>
       <pubDate>Mon, 23 Nov 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Ginspirations</category>
+      <category>Leadership</category>
+      <category>Communication</category>
+      <category>MondayMotivation</category>
+      <category>SMEs</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/clarity-is-kindness.jpg" alt="Clarity is kindness" width="1080" height="1080"></p>
         <p>New week. New tasks. New expectations.</p>
@@ -473,6 +627,12 @@
       <link>https://oludelegbenro.com/blog/integrity-is-what-you-do-when-no-one-will-ever-find-out/</link>
       <guid>https://oludelegbenro.com/blog/integrity-is-what-you-do-when-no-one-will-ever-find-out/</guid>
       <pubDate>Sun, 22 Nov 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Ginspirations</category>
+      <category>Leadership</category>
+      <category>Integrity</category>
+      <category>Character</category>
+      <category>Trust</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/integrity-is-what-you-do-when-no-one-will-ever-find-out.jpg" alt="Integrity is what you do when no one will ever find out" width="1080" height="1080"></p>
         <p>It is easy to lead well on stage.</p>
@@ -498,6 +658,12 @@
       <link>https://oludelegbenro.com/blog/leadership-needs-no-title/</link>
       <guid>https://oludelegbenro.com/blog/leadership-needs-no-title/</guid>
       <pubDate>Sat, 21 Nov 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Ginspirations</category>
+      <category>Leadership</category>
+      <category>CareerGrowth</category>
+      <category>Influence</category>
+      <category>Teamwork</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/leadership-needs-no-title.jpg" alt="Leadership needs no title" width="1080" height="1080"></p>
         <p>Some of the best leaders I have worked with did not have &quot;manager&quot; in their job title.</p>
@@ -522,6 +688,12 @@
       <link>https://oludelegbenro.com/blog/what-you-celebrate-grows/</link>
       <guid>https://oludelegbenro.com/blog/what-you-celebrate-grows/</guid>
       <pubDate>Fri, 20 Nov 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Ginspirations</category>
+      <category>Leadership</category>
+      <category>TGIF</category>
+      <category>EmployeeRecognition</category>
+      <category>CustomerExperience</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/what-you-celebrate-grows.jpg" alt="What you celebrate, grows" width="1080" height="1080"></p>
         <p>It&#x27;s Friday, a good day to ask a simple question:</p>
@@ -549,6 +721,12 @@
       <link>https://oludelegbenro.com/blog/ask-how-they-want-to-be-led/</link>
       <guid>https://oludelegbenro.com/blog/ask-how-they-want-to-be-led/</guid>
       <pubDate>Thu, 19 Nov 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Ginspirations</category>
+      <category>Leadership</category>
+      <category>TeamCulture</category>
+      <category>PeopleManagement</category>
+      <category>EmployeeEngagement</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/ask-how-they-want-to-be-led.jpg" alt="Ask how they want to be led" width="1080" height="1080"></p>
         <p>Most leaders lead people the way they themselves like to be led.</p>
@@ -576,6 +754,12 @@
       <link>https://oludelegbenro.com/blog/lead-yourself-first/</link>
       <guid>https://oludelegbenro.com/blog/lead-yourself-first/</guid>
       <pubDate>Wed, 18 Nov 2026 12:30:00 +0100</pubDate>
+      <dc:creator>Oludele Gbenro</dc:creator>
+      <category>Ginspirations</category>
+      <category>Leadership</category>
+      <category>SelfLeadership</category>
+      <category>PersonalGrowth</category>
+      <category>SMEs</category>
       <description><![CDATA[
         <p><img src="https://oludelegbenro.com/assets/blog/lead-yourself-first.jpg" alt="Lead yourself first" width="1080" height="1080"></p>
         <p>Before you lead a team, a department or a business, you lead one person.</p>
