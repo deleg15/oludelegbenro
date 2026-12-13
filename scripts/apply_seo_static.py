@@ -83,6 +83,12 @@ def process(rel: str, cfg: dict) -> None:
     head_end = src.index(CLOSE_HEAD)
     head, rest = src[:head_end], src[head_end:]
 
+    # Google Search Console verification: homepage only, kept across reruns.
+    if rel == "index.html":
+        gsv = '<meta name="google-site-verification" content="i2CWJ1MkaGlfQ5zGBLv_7RhNKN2MVbLw6DFVQd_Y1x8" />'
+        if gsv not in head:
+            head = head.replace('<meta charset="UTF-8">\n', '<meta charset="UTF-8">\n' + gsv + '\n', 1)
+
     # remove previous managed block and the old standalone JSON-LD
     head = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", head, flags=re.S)
     head = re.sub(r'<script type="application/ld\+json">.*?' + re.escape(CLOSE_SCRIPT) + r"\n?", "", head, flags=re.S)
