@@ -22,9 +22,15 @@
   </url>
   <url>
     <loc>https://oludelegbenro.com/blog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://oludelegbenro.com/blog/understanding-people-is-how-you-keep-staff-and-customers/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://oludelegbenro.com/blog/leaders-who-ask-what-do-you-think-build-thinkers-not-order-takers/</loc>
