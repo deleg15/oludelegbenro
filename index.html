@@ -227,23 +227,28 @@ footer{background:#07101f;padding:2rem;text-align:center}
 .logo-band-socials a svg{width:48%;height:48%}
 .logo-band-socials a:hover{background:#0D1B3E;border-color:#0D1B3E;color:#C9A84C;transform:translateY(-1px)}
 .logo-band-socials a:focus-visible{outline-color:#0D1B3E}
-
-/* ===== SEASONAL SCROLLING BANNER (Christmas 2026) start: remove this CSS block to take the banner down ===== */
-.seasonal-scroll{--ss-h:clamp(180px,26vw,340px);--ss-gap:clamp(10px,1.2vw,18px);background:var(--navy);padding:calc(var(--ss-gap) + 2px) 0;border-top:1px solid rgba(201,168,76,0.45);border-bottom:1px solid rgba(201,168,76,0.45);overflow:hidden;width:100%;max-width:100%}
-.seasonal-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
-.seasonal-scroll-track{display:flex;width:max-content;animation:seasonal-scroll-rtl 36s linear infinite;will-change:transform}
-.seasonal-scroll-group{display:flex;flex:0 0 auto}
-.seasonal-scroll-item{display:block;flex:0 0 auto;height:var(--ss-h);margin-right:var(--ss-gap);border:1px solid rgba(201,168,76,0.6);border-radius:14px;overflow:hidden;background:#2a1408;box-shadow:0 6px 18px rgba(0,0,0,0.35)}
-.seasonal-scroll-item img{display:block;height:100%;width:auto;aspect-ratio:1600/900}
-.seasonal-scroll:hover .seasonal-scroll-track,.seasonal-scroll:focus .seasonal-scroll-track,.seasonal-scroll:focus-within .seasonal-scroll-track{animation-play-state:paused}
-@keyframes seasonal-scroll-rtl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ===== SEASONAL HERO SLIDER (Christmas 2026) start =====
+   Turns the top hero banner into a continuous right-to-left slider holding the existing
+   hero-banner.jpg and the wide Christmas banner (assets/seasonal/christmas-banner-hero-2026.*).
+   TO TAKE DOWN AFTER THE SEASON: delete this CSS block (start comment to end comment), then in the
+   hero markup delete the slider wrapper lines and the Christmas/duplicate slides, leaving only the
+   original <img class="hero-banner" src="assets/img/hero-banner.jpg" ...> line; then delete the
+   assets/seasonal/ folder. */
+.hero-slider{position:relative;overflow:hidden;width:100%;max-width:100%;background:var(--navy)}
+.hero-slider-track{display:flex;width:400%;animation:hero-slider-rtl 48s linear infinite;will-change:transform}
+.hero-slider-group{display:flex;flex:0 0 50%;width:50%}
+.hero-slider-slide{position:relative;display:block;flex:0 0 50%;width:50%;min-width:0}
+.hero-slider .hero-banner{width:100%;height:auto;aspect-ratio:2000/600}
+.hero-slider-slide + .hero-slider-slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,rgba(201,168,76,0),rgba(201,168,76,0.85),rgba(201,168,76,0));z-index:1;pointer-events:none}
+.hero-slider:hover .hero-slider-track,.hero-slider:focus-within .hero-slider-track{animation-play-state:paused}
+@keyframes hero-slider-rtl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){
-  .seasonal-scroll-track{animation:none;width:100%;justify-content:center;will-change:auto}
-  .seasonal-scroll-group[aria-hidden="true"],.seasonal-scroll-item[aria-hidden="true"]{display:none}
-  .seasonal-scroll-item{margin-right:0;max-width:calc(100% - 2 * var(--ss-gap))}
-  .seasonal-scroll-item img{width:100%;height:auto}
+  .hero-slider-track{animation:none;width:100%;will-change:auto}
+  .hero-slider-group{flex:0 0 100%;width:100%}
+  .hero-slider-group[aria-hidden="true"],.hero-slider-slide[data-seasonal]{display:none}
+  .hero-slider-slide{flex:0 0 100%;width:100%}
 }
-/* ===== SEASONAL SCROLLING BANNER (Christmas 2026) end ===== */
+/* ===== SEASONAL HERO SLIDER (Christmas 2026) end ===== */
 </style>
 <script>
 /* Old /#ai-films links now go to the standalone AI Films page. */
@@ -291,7 +296,29 @@ if(location.hash==='#portfolio'){location.replace('/portfolio/');}
 
 <!-- HERO -->
 <div class="hero-wrap">
-  <img class="hero-banner" src="assets/img/hero-banner.jpg" width="2000" height="600" fetchpriority="high" alt="Oludele Gbenro — Head of Product Management &amp; Brand Communication">
+  <!-- ===== SEASONAL HERO SLIDER (Christmas 2026) start: the top banner slides right to left, looping the existing hero banner and the Christmas banner.
+       TO TAKE DOWN AFTER THE SEASON: delete this comment, the opening <div class="hero-slider">/<div class="hero-slider-track"> lines, the Christmas slide and the
+       whole duplicate group below, and the closing </div></div>, so only the original hero <img class="hero-banner"> line remains; also delete the CSS block
+       with the same name in <head> and the assets/seasonal/ folder. ===== -->
+  <div class="hero-slider" role="region" aria-label="Banners">
+    <div class="hero-slider-track">
+    <div class="hero-slider-group">
+      <img class="hero-banner hero-slider-slide" src="assets/img/hero-banner.jpg" width="2000" height="600" fetchpriority="high" alt="Oludele Gbenro — Head of Product Management &amp; Brand Communication">
+      <picture class="hero-slider-slide" data-seasonal>
+        <source type="image/webp" srcset="assets/seasonal/christmas-banner-hero-2026-1000.webp 1000w, assets/seasonal/christmas-banner-hero-2026.webp 2000w" sizes="100vw">
+        <img class="hero-banner" src="assets/seasonal/christmas-banner-hero-2026.jpg" srcset="assets/seasonal/christmas-banner-hero-2026-1000.jpg 1000w, assets/seasonal/christmas-banner-hero-2026.jpg 2000w" sizes="100vw" width="2000" height="600" loading="eager" decoding="async" alt="Merry Christmas from Oludele Samson Gbenro. May the joy, peace and hope of Christmas fill your home, strengthen your faith and usher in a brighter, more prosperous New Year.">
+      </picture>
+    </div>
+    <div class="hero-slider-group" aria-hidden="true">
+      <img class="hero-banner hero-slider-slide" src="assets/img/hero-banner.jpg" width="2000" height="600" aria-hidden="true" alt="">
+      <picture class="hero-slider-slide" data-seasonal aria-hidden="true">
+        <source type="image/webp" srcset="assets/seasonal/christmas-banner-hero-2026-1000.webp 1000w, assets/seasonal/christmas-banner-hero-2026.webp 2000w" sizes="100vw">
+        <img class="hero-banner" src="assets/seasonal/christmas-banner-hero-2026.jpg" srcset="assets/seasonal/christmas-banner-hero-2026-1000.jpg 1000w, assets/seasonal/christmas-banner-hero-2026.jpg 2000w" sizes="100vw" width="2000" height="600" loading="eager" decoding="async" alt="">
+      </picture>
+    </div>
+    </div>
+  </div>
+  <!-- ===== SEASONAL HERO SLIDER (Christmas 2026) end ===== -->
   <div class="hero-content">
     <img class="hero-photo" src="assets/img/hero-photo.jpg" width="600" height="600" alt="Oludele Samson Gbenro professional headshot">
     <div class="hero">
@@ -310,65 +337,6 @@ if(location.hash==='#portfolio'){location.replace('/portfolio/');}
     </div>
   </div>
 </div>
-
-<!-- ===== SEASONAL SCROLLING BANNER (Christmas 2026) start: scrolls right to left. To take it down, delete from here to the matching end comment, plus the CSS block with the same name in <head> ===== -->
-<div class="seasonal-scroll" role="region" aria-label="Seasonal greeting" tabindex="0">
-  <div class="seasonal-scroll-track">
-    <div class="seasonal-scroll-group">
-      <picture class="seasonal-scroll-item">
-        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
-        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="Merry Christmas from Oludele Samson Gbenro">
-      </picture>
-      <picture class="seasonal-scroll-item" aria-hidden="true">
-        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
-        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
-      </picture>
-      <picture class="seasonal-scroll-item" aria-hidden="true">
-        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
-        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
-      </picture>
-      <picture class="seasonal-scroll-item" aria-hidden="true">
-        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
-        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
-      </picture>
-      <picture class="seasonal-scroll-item" aria-hidden="true">
-        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
-        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
-      </picture>
-      <picture class="seasonal-scroll-item" aria-hidden="true">
-        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
-        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
-      </picture>
-    </div>
-    <div class="seasonal-scroll-group" aria-hidden="true">
-      <picture class="seasonal-scroll-item" aria-hidden="true">
-        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
-        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
-      </picture>
-      <picture class="seasonal-scroll-item" aria-hidden="true">
-        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
-        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
-      </picture>
-      <picture class="seasonal-scroll-item" aria-hidden="true">
-        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
-        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
-      </picture>
-      <picture class="seasonal-scroll-item" aria-hidden="true">
-        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
-        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
-      </picture>
-      <picture class="seasonal-scroll-item" aria-hidden="true">
-        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
-        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
-      </picture>
-      <picture class="seasonal-scroll-item" aria-hidden="true">
-        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
-        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
-      </picture>
-    </div>
-  </div>
-</div>
-<!-- ===== SEASONAL SCROLLING BANNER (Christmas 2026) end ===== -->
 
 <!-- ABOUT -->
 <section id="about">
