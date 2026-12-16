@@ -227,6 +227,23 @@ footer{background:#07101f;padding:2rem;text-align:center}
 .logo-band-socials a svg{width:48%;height:48%}
 .logo-band-socials a:hover{background:#0D1B3E;border-color:#0D1B3E;color:#C9A84C;transform:translateY(-1px)}
 .logo-band-socials a:focus-visible{outline-color:#0D1B3E}
+
+/* ===== SEASONAL SCROLLING BANNER (Christmas 2026) start: remove this CSS block to take the banner down ===== */
+.seasonal-scroll{--ss-h:clamp(180px,26vw,340px);--ss-gap:clamp(10px,1.2vw,18px);background:var(--navy);padding:calc(var(--ss-gap) + 2px) 0;border-top:1px solid rgba(201,168,76,0.45);border-bottom:1px solid rgba(201,168,76,0.45);overflow:hidden;width:100%;max-width:100%}
+.seasonal-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.seasonal-scroll-track{display:flex;width:max-content;animation:seasonal-scroll-rtl 36s linear infinite;will-change:transform}
+.seasonal-scroll-group{display:flex;flex:0 0 auto}
+.seasonal-scroll-item{display:block;flex:0 0 auto;height:var(--ss-h);margin-right:var(--ss-gap);border:1px solid rgba(201,168,76,0.6);border-radius:14px;overflow:hidden;background:#2a1408;box-shadow:0 6px 18px rgba(0,0,0,0.35)}
+.seasonal-scroll-item img{display:block;height:100%;width:auto;aspect-ratio:1600/900}
+.seasonal-scroll:hover .seasonal-scroll-track,.seasonal-scroll:focus .seasonal-scroll-track,.seasonal-scroll:focus-within .seasonal-scroll-track{animation-play-state:paused}
+@keyframes seasonal-scroll-rtl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .seasonal-scroll-track{animation:none;width:100%;justify-content:center;will-change:auto}
+  .seasonal-scroll-group[aria-hidden="true"],.seasonal-scroll-item[aria-hidden="true"]{display:none}
+  .seasonal-scroll-item{margin-right:0;max-width:calc(100% - 2 * var(--ss-gap))}
+  .seasonal-scroll-item img{width:100%;height:auto}
+}
+/* ===== SEASONAL SCROLLING BANNER (Christmas 2026) end ===== */
 </style>
 <script>
 /* Old /#ai-films links now go to the standalone AI Films page. */
@@ -293,6 +310,65 @@ if(location.hash==='#portfolio'){location.replace('/portfolio/');}
     </div>
   </div>
 </div>
+
+<!-- ===== SEASONAL SCROLLING BANNER (Christmas 2026) start: scrolls right to left. To take it down, delete from here to the matching end comment, plus the CSS block with the same name in <head> ===== -->
+<div class="seasonal-scroll" role="region" aria-label="Seasonal greeting" tabindex="0">
+  <div class="seasonal-scroll-track">
+    <div class="seasonal-scroll-group">
+      <picture class="seasonal-scroll-item">
+        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
+        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="Merry Christmas from Oludele Samson Gbenro">
+      </picture>
+      <picture class="seasonal-scroll-item" aria-hidden="true">
+        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
+        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
+      </picture>
+      <picture class="seasonal-scroll-item" aria-hidden="true">
+        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
+        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
+      </picture>
+      <picture class="seasonal-scroll-item" aria-hidden="true">
+        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
+        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
+      </picture>
+      <picture class="seasonal-scroll-item" aria-hidden="true">
+        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
+        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
+      </picture>
+      <picture class="seasonal-scroll-item" aria-hidden="true">
+        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
+        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
+      </picture>
+    </div>
+    <div class="seasonal-scroll-group" aria-hidden="true">
+      <picture class="seasonal-scroll-item" aria-hidden="true">
+        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
+        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
+      </picture>
+      <picture class="seasonal-scroll-item" aria-hidden="true">
+        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
+        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
+      </picture>
+      <picture class="seasonal-scroll-item" aria-hidden="true">
+        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
+        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
+      </picture>
+      <picture class="seasonal-scroll-item" aria-hidden="true">
+        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
+        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
+      </picture>
+      <picture class="seasonal-scroll-item" aria-hidden="true">
+        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
+        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
+      </picture>
+      <picture class="seasonal-scroll-item" aria-hidden="true">
+        <source type="image/webp" srcset="assets/seasonal/christmas-banner-2026-800.webp 800w, assets/seasonal/christmas-banner-2026.webp 1600w" sizes="(max-width:700px) 60vw, 605px">
+        <img src="assets/seasonal/christmas-banner-2026.jpg" srcset="assets/seasonal/christmas-banner-2026-800.jpg 800w, assets/seasonal/christmas-banner-2026.jpg 1600w" sizes="(max-width:700px) 60vw, 605px" width="1600" height="900" loading="lazy" decoding="async" alt="">
+      </picture>
+    </div>
+  </div>
+</div>
+<!-- ===== SEASONAL SCROLLING BANNER (Christmas 2026) end ===== -->
 
 <!-- ABOUT -->
 <section id="about">
