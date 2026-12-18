@@ -1,7 +1,7 @@
 /* ===== SEASONAL HERO SLIDER (Christmas 2026): mosaic-tile dissolve between the main banner and the Christmas banner.
    TO TAKE DOWN AFTER THE SEASON: delete this file and its <script> tag. ===== */
 (function () {
-  var HOLD_MS = 4500;        // time each banner is held, fully visible and crisp
+  var HOLD_MS = 60000;       // time each banner is held, fully visible and crisp (1 minute)
   var TILE_FADE_MS = 750;    // fade of a single tile
   var STAGGER_MS = 950;      // spread of the random tile start times
   var COLS = 12;             // 12 columns x 4 rows: tiles are roughly square on the 2000x600 banner
