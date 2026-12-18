@@ -228,27 +228,25 @@ footer{background:#07101f;padding:2rem;text-align:center}
 .logo-band-socials a:hover{background:#0D1B3E;border-color:#0D1B3E;color:#C9A84C;transform:translateY(-1px)}
 .logo-band-socials a:focus-visible{outline-color:#0D1B3E}
 /* ===== SEASONAL HERO SLIDER (Christmas 2026) start =====
-   Turns the top hero banner into a continuous right-to-left slider holding the existing
-   hero-banner.jpg and the wide Christmas banner (assets/seasonal/christmas-banner-hero-2026.*).
+   Shows the top hero banner and the wide Christmas banner (assets/seasonal/christmas-banner-hero-2026.*)
+   in the same frame. Each banner holds about 4.5s, then a mosaic of tiles of the other banner dissolves in
+   (random order, each tile fading in over about 0.75s, the whole mosaic taking about 1.7s; script
+   assets/js/hero-mosaic.js). Afterwards the base <img> is swapped to the new banner and the tiles are removed,
+   so the held banner is crisp. Without JavaScript, or with reduced motion, only the main banner shows.
    TO TAKE DOWN AFTER THE SEASON: delete this CSS block (start comment to end comment), then in the
    hero markup delete the slider wrapper lines and the Christmas/duplicate slides, leaving only the
    original <img class="hero-banner" src="assets/img/hero-banner.jpg" ...> line; then delete the
-   assets/seasonal/ folder. */
+   assets/seasonal/ folder and assets/js/hero-mosaic.js. */
 .hero-slider{position:relative;overflow:hidden;width:100%;max-width:100%;background:var(--navy)}
-.hero-slider-track{display:flex;width:400%;animation:hero-slider-rtl 48s linear infinite;will-change:transform}
-.hero-slider-group{display:flex;flex:0 0 50%;width:50%}
-.hero-slider-slide{position:relative;display:block;flex:0 0 50%;width:50%;min-width:0}
-.hero-slider .hero-banner{width:100%;height:auto;aspect-ratio:2000/600}
-.hero-slider-slide + .hero-slider-slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,rgba(201,168,76,0),rgba(201,168,76,0.85),rgba(201,168,76,0));z-index:1;pointer-events:none}
-.hero-slider:hover .hero-slider-track,.hero-slider:focus-within .hero-slider-track{animation-play-state:paused}
-@keyframes hero-slider-rtl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){
-  .hero-slider-track{animation:none;width:100%;will-change:auto}
-  .hero-slider-group{flex:0 0 100%;width:100%}
-  .hero-slider-group[aria-hidden="true"],.hero-slider-slide[data-seasonal]{display:none}
-  .hero-slider-slide{flex:0 0 100%;width:100%}
-}
-/* ===== SEASONAL HERO SLIDER (Christmas 2026) end ===== */
+.hero-slider-track{position:relative;display:block;width:100%}
+.hero-slider-group{position:relative;display:block;width:100%}
+.hero-slider-group[aria-hidden="true"],.hero-slider-slide[data-seasonal]{display:none}
+.hero-slider-slide{display:block;width:100%}
+.hero-slider .hero-banner{display:block;width:100%;height:auto;aspect-ratio:2000/600}
+.hero-mosaic{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.hero-mosaic-tile{position:absolute;background-repeat:no-repeat;opacity:0;transform:scale(1.05);transform-origin:center;transition:opacity 0.75s ease-in-out,transform 0.75s ease-in-out;will-change:opacity,transform;backface-visibility:hidden}
+.hero-mosaic-tile.is-in{opacity:1;transform:scale(1)}
+
 </style>
 <script>
 /* Old /#ai-films links now go to the standalone AI Films page. */
@@ -296,7 +294,7 @@ if(location.hash==='#portfolio'){location.replace('/portfolio/');}
 
 <!-- HERO -->
 <div class="hero-wrap">
-  <!-- ===== SEASONAL HERO SLIDER (Christmas 2026) start: the top banner slides right to left, looping the existing hero banner and the Christmas banner.
+  <!-- ===== SEASONAL HERO SLIDER (Christmas 2026) start: the top banner and the Christmas banner are stacked in the same frame and dissolve in and out of each other as a mosaic of tiles.
        TO TAKE DOWN AFTER THE SEASON: delete this comment, the opening <div class="hero-slider">/<div class="hero-slider-track"> lines, the Christmas slide and the
        whole duplicate group below, and the closing </div></div>, so only the original hero <img class="hero-banner"> line remains; also delete the CSS block
        with the same name in <head> and the assets/seasonal/ folder. ===== -->
@@ -670,5 +668,6 @@ if(location.hash==='#portfolio'){location.replace('/portfolio/');}
 </script>
 <script src="/assets/js/december-popup.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ed37141234864c09a4eef9b2cd241694"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/assets/js/hero-mosaic.js" defer></script>
 </body>
 </html>
