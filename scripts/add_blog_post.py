@@ -358,7 +358,6 @@ def page_shell(title: str, description: str, canonical: str, og_image: str,
 </main>
 {footer_html()}
 {NAV_JS}
-<script src="/assets/js/december-popup.js" defer></script>
 {BEACON}
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* ===== SEASONAL HERO SLIDER (Christmas 2026): mosaic-tile dissolve between the main banner and the Christmas banner.
+/* ===== SEASONAL HERO SLIDER (Christmas 2026): mosaic-tile dissolve between the main banner and the Christmas banners.
    TO TAKE DOWN AFTER THE SEASON: delete this file and its <script> tag. ===== */
 (function () {
   var HOLD_MS = 60000;       // time each banner is held, fully visible and crisp (1 minute)
@@ -12,13 +12,16 @@
     var slider = document.querySelector(".hero-slider");
     if (!slider || reduceMotion.matches || slider.querySelector(".hero-mosaic")) return;
     var base = slider.querySelector(".hero-slider-group:not([aria-hidden]) > img.hero-banner");
-    var seasonal = slider.querySelector(".hero-slider-group:not([aria-hidden]) .hero-slider-slide[data-seasonal] img");
-    if (!base || !seasonal) return;
+    var seasonals = slider.querySelectorAll(".hero-slider-group:not([aria-hidden]) .hero-slider-slide[data-seasonal] img");
+    if (!base || !seasonals.length) return;
 
     var banners = [
-      { src: base.getAttribute("src"), alt: base.getAttribute("alt") || "" },
-      { src: seasonal.currentSrc || seasonal.getAttribute("src"), alt: seasonal.getAttribute("alt") || "" }
+      { src: base.getAttribute("src"), alt: base.getAttribute("alt") || "" }
     ];
+    seasonals.forEach(function (seasonal) {
+      banners.push({ src: seasonal.currentSrc || seasonal.getAttribute("src"), alt: seasonal.getAttribute("alt") || "" });
+    });
+    if (banners.length < 2) return;
     var current = 0;
     var busy = false;
     var paused = false;
@@ -76,7 +79,7 @@
     function transition() {
       if (busy) return;
       busy = true;
-      var next = 1 - current;
+      var next = (current + 1) % banners.length;
       preload(banners[next].src).then(function () {
         var tiles = buildTiles(banners[next].src);
         // two frames so the initial (hidden) state is painted before the tiles start fading in
