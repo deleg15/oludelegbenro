@@ -246,6 +246,13 @@ footer{background:#07101f;padding:2rem;text-align:center}
 .hero-mosaic{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .hero-mosaic-tile{position:absolute;background-repeat:no-repeat;opacity:0;transform:scale(1.05);transform-origin:center;transition:opacity 0.75s ease-in-out,transform 0.75s ease-in-out;will-change:opacity,transform;backface-visibility:hidden}
 .hero-mosaic-tile.is-in{opacity:1;transform:scale(1)}
+.hero-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:44px;height:44px;border:1px solid rgba(201,168,76,0.85);border-radius:50%;background:rgba(13,27,62,0.78);color:#C9A84C;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 10px rgba(0,0,0,0.28)}
+.hero-nav:hover,.hero-nav:focus-visible{background:#C9A84C;color:#0D1B3E;outline:2px solid #FAFAF7;outline-offset:2px}
+.hero-nav-prev{left:12px}
+.hero-nav-next{right:12px}
+.hero-nav svg{display:block}
+@media (max-width:640px){.hero-nav{width:36px;height:36px}.hero-nav-prev{left:8px}.hero-nav-next{right:8px}}
+
 
 </style>
 <script>
@@ -688,6 +695,6 @@ if(location.hash==='#portfolio'){location.replace('/portfolio/');}
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ed37141234864c09a4eef9b2cd241694"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/assets/js/hero-mosaic.js" defer></script>
+<script src="/assets/js/hero-mosaic.js?v=arrows1" defer></script>
 </body>
 </html>

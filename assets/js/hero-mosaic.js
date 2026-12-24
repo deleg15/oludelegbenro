@@ -10,7 +10,7 @@
 
   function init() {
     var slider = document.querySelector(".hero-slider");
-    if (!slider || reduceMotion.matches || slider.querySelector(".hero-mosaic")) return;
+    if (!slider || slider.querySelector(".hero-nav")) return;
     var base = slider.querySelector(".hero-slider-group:not([aria-hidden]) > img.hero-banner");
     var seasonals = slider.querySelectorAll(".hero-slider-group:not([aria-hidden]) .hero-slider-slide[data-seasonal] img");
     if (!base || !seasonals.length) return;
@@ -76,23 +76,33 @@
       return tiles;
     }
 
-    function transition() {
+    function transition(step, manual) {
       if (busy) return;
       busy = true;
-      var next = (current + 1) % banners.length;
+      var dir = step === -1 ? -1 : 1;
+      var next = (current + dir + banners.length) % banners.length;
+      clearTimeout(timer);
+      if (reduceMotion.matches) {
+        base.setAttribute("src", banners[next].src);
+        base.setAttribute("alt", banners[next].alt);
+        current = next;
+        busy = false;
+        schedule(HOLD_MS);
+        return;
+      }
       preload(banners[next].src).then(function () {
         var tiles = buildTiles(banners[next].src);
         // two frames so the initial (hidden) state is painted before the tiles start fading in
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
             tiles.forEach(function (t) { t.classList.add("is-in"); });
-            if (paused) pauseTiles();
+            if (paused && !manual) pauseTiles();
           });
         });
         setTimeout(finish, STAGGER_MS + TILE_FADE_MS + 120);
 
         function finish() {
-          if (paused) { setTimeout(finish, 150); return; }
+          if (paused && !manual) { setTimeout(finish, 150); return; }
           var img = new Image();
           img.src = banners[next].src;
           var done = function () {
@@ -155,6 +165,26 @@
         overlay.parentNode.removeChild(overlay);
         overlay = null;
       }
+    });
+
+
+    function addButton(dir, label, path) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hero-nav " + (dir < 0 ? "hero-nav-prev" : "hero-nav-next");
+      btn.setAttribute("aria-label", label);
+      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="' + path + '"/></svg>';
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        transition(dir, true);
+      });
+      slider.appendChild(btn);
+    }
+    addButton(-1, "Previous banner", "M11.5 3.5 L6 9 L11.5 14.5");
+    addButton(1, "Next banner", "M6.5 3.5 L12 9 L6.5 14.5");
+    slider.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); transition(-1, true); }
+      if (e.key === "ArrowRight") { e.preventDefault(); transition(1, true); }
     });
 
     schedule(HOLD_MS);
