@@ -1,6 +1,39 @@
 {
   "posts": [
     {
+      "slug": "rest-and-recharge",
+      "date": "2026-12-27",
+      "title": "Rest and recharge",
+      "excerpt": "Many leaders treat rest like something you earn only after everything is finished.",
+      "hashtags": [
+        "Leadership",
+        "CEO",
+        "ThoughtLeadership",
+        "PersonalBranding",
+        "BrandStrategy",
+        "ExecutivePresence",
+        "BusinessGrowth",
+        "LinkedIn",
+        "Rest",
+        "Wellbeing"
+      ],
+      "image": "assets/blog/rest-and-recharge.jpg",
+      "image_webp": "assets/blog/rest-and-recharge.webp",
+      "width": 1080,
+      "height": 1080,
+      "paragraphs": [
+        "Many leaders treat rest like something you earn only after everything is finished.",
+        "The inbox is never finished.\nThe ideas never stop coming.",
+        "If you wait for zero work, you will run yourself into the ground.",
+        "Here's the truth:\nYou cannot pour from an empty cup. Rest is part of leadership.",
+        "Tired leaders snap faster, decide worse and miss what matters most.\nSleep properly.\nStep away from work messages.\nLet your team see you recharge without guilt.",
+        "Taking care of your energy protects the people counting on you in January.",
+        "What one thing will help you genuinely rest before the new year?",
+        "More from me: https://oludelegbenro.com"
+      ],
+      "source": "day39-2026-12-27.md"
+    },
+    {
       "slug": "boxing-day-honour-the-people-behind-the-scenes",
       "date": "2026-12-26",
       "title": "Boxing Day: honour the people behind the scenes",
